@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "For the theorem, please cite Taraldsen (arXiv:2611.06987). To cite this Lean formalization, please cite it as below."
+title: "Behrens–Fisher fiducial intervals are conservative: a Lean 4 formalization of Taraldsen's proof"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    orcid: "https://orcid.org/0000-0001-7274-9430"
+type: software
+version: 1.0.0
+date-released: 2026-11-30
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/behrens-fisher-lean"
+keywords: [Behrens–Fisher problem, fiducial inference, confidence intervals, coverage, Student's theorem, Lean 4, Mathlib, formal verification]
+references:
+  - type: article
+    title: "Validity of the Behrens–Fisher solution"
+    authors: [{family-names: Taraldsen, given-names: Gunnar}]
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.06987"
+    doi: 10.48550/arXiv.2611.06987
+    url: "https://arxiv.org/abs/2611.06987"
+  - type: article
+    title: "Properties of Student's t and of the Behrens–Fisher solution to the two means problem"
+    authors: [{family-names: Robinson, given-names: G. K.}]
+    journal: "The Annals of Statistics"
+    volume: 4
+    issue: 5
+    start: 963
+    end: 971
+    year: 1976
+    doi: 10.1214/aos/1176343594
+  - type: book
+    title: "Testing Statistical Hypotheses"
+    authors: [{family-names: Lehmann, given-names: E. L.}, {family-names: Romano, given-names: Joseph P.}]
+    edition: "4th"
+    publisher: {name: Springer}
+    year: 2022
+    doi: 10.1007/978-3-030-70578-7
+  - type: article
+    title: "The Behrens–Fisher distribution and weighted means"
+    authors: [{family-names: James, given-names: G. S.}]
+    journal: "Journal of the Royal Statistical Society: Series B"
+    volume: 21
+    issue: 1
+    start: 73
+    end: 90
+    year: 1959
+    doi: 10.1111/j.2517-6161.1959.tb00316.x

@@ -1,0 +1,14 @@
+name = "behrensfisher"
+defaultTargets = ["BehrensFisher", "Check"]
+
+# Mathlib is pinned to one commit (the v4.36.0 release); lean-toolchain names the matching Lean.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "BehrensFisher"
+
+[[lean_lib]]
+name = "Check"

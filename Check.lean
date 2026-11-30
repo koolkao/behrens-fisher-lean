@@ -1,0 +1,15 @@
+import BehrensFisher
+
+#print axioms BehrensFisher.plugin_inequality
+#print axioms BehrensFisher.gaussian_concentration
+#print axioms BehrensFisher.fiducialHalfWidth_spec
+#print axioms BehrensFisher.behrensFisher_conservative
+#print axioms BehrensFisher.behrensFisher_conservative_oneSided
+#print axioms BehrensFisher.behrensFisher_conservative_samples
+#print axioms BehrensFisher.behrensFisher_conservative_oneSided_samples
+#print axioms ProbabilityTheory.map_pi_gaussianReal_sum_sq
+#print axioms ProbabilityTheory.map_pi_gaussianReal_sampleMean_sampleVariance
+#print axioms ProbabilityTheory.HasLaw.indepFun_sampleMean_sampleVariance
+#print axioms ProbabilityTheory.HasLaw.sampleMean_gaussianSample
+#print axioms ProbabilityTheory.HasLaw.sampleVariance_gaussianSample
+#print axioms MeasureTheory.Measure.ext_of_mgf_eqOn

@@ -1,0 +1,52 @@
+points: 5472; max |mass-1| = 8.9e-14
+coverage - nominal: min +2.523e-09; points below nominal: 0
+bound (8) - nominal: min +1.210e-09; below: 0
+coverage >= bound(8) everywhere: True
+
+Minimum margin by (side, eps), all rho / interior rho in [0.01, 0.99] (with the argmin):
+  2s eps=0.2: all +1.90e-08 (n=50,50, rho=1e-06); interior +1.88e-04 (n=50,50, rho=0.01)
+  2s eps=0.1: all +1.42e-08 (n=50,50, rho=1e-06); interior +1.40e-04 (n=50,50, rho=0.01)
+  2s eps=0.05: all +9.47e-09 (n=50,50, rho=1e-06); interior +9.38e-05 (n=50,50, rho=0.01)
+  2s eps=0.01: all +2.99e-09 (n=50,50, rho=1e-06); interior +2.97e-05 (n=50,50, rho=0.01)
+  1s eps=0.2: all +1.01e-08 (n=50,50, rho=1e-06); interior +9.94e-05 (n=50,50, rho=0.01)
+  1s eps=0.1: all +9.51e-09 (n=50,50, rho=1e-06); interior +9.40e-05 (n=50,50, rho=0.01)
+  1s eps=0.05: all +7.10e-09 (n=50,50, rho=1e-06); interior +7.02e-05 (n=50,50, rho=0.01)
+  1s eps=0.01: all +2.52e-09 (n=50,50, rho=1e-06); interior +2.50e-05 (n=50,50, rho=0.01)
+
+Two-sided eps=0.05, max coverage over rho, by (n1,n2):
+  (2,2): max 0.99608 at rho=0.5; at rho=0.5 0.99608
+  (2,3): max 0.99403 at rho=0.4; at rho=0.5 0.99371
+  (2,4): max 0.99275 at rho=0.3; at rho=0.5 0.99179
+  (2,5): max 0.99186 at rho=0.3; at rho=0.5 0.99039
+  (2,7): max 0.99079 at rho=0.2; at rho=0.5 0.98864
+  (2,10): max 0.99008 at rho=0.2; at rho=0.5 0.98727
+  (2,20): max 0.98923 at rho=0.2; at rho=0.5 0.98564
+  (2,50): max 0.98872 at rho=0.2; at rho=0.5 0.98468
+  (3,3): max 0.98942 at rho=0.5; at rho=0.5 0.98942
+  (3,4): max 0.98622 at rho=0.4; at rho=0.5 0.98613
+  (3,5): max 0.98426 at rho=0.4; at rho=0.5 0.98387
+  (3,7): max 0.98187 at rho=0.4; at rho=0.5 0.98112
+  (3,10): max 0.98005 at rho=0.4; at rho=0.5 0.97905
+  (3,20): max 0.97808 at rho=0.3; at rho=0.5 0.97668
+  (3,50): max 0.97699 at rho=0.3; at rho=0.5 0.97532
+  (4,4): max 0.98199 at rho=0.5; at rho=0.5 0.98199
+  (4,5): max 0.97921 at rho=0.5; at rho=0.5 0.97921
+  (4,7): max 0.97606 at rho=0.4; at rho=0.5 0.97592
+  (4,10): max 0.97385 at rho=0.4; at rho=0.5 0.97347
+  (4,20): max 0.97134 at rho=0.4; at rho=0.5 0.97073
+  (4,50): max 0.96989 at rho=0.4; at rho=0.5 0.96918
+  (5,5): max 0.97613 at rho=0.5; at rho=0.5 0.97613
+  (5,7): max 0.97252 at rho=0.5; at rho=0.5 0.97252
+  (5,10): max 0.96989 at rho=0.4; at rho=0.5 0.96987
+  (5,20): max 0.96717 at rho=0.4; at rho=0.5 0.96693
+  (5,50): max 0.96562 at rho=0.4; at rho=0.5 0.96527
+  (7,7): max 0.96860 at rho=0.5; at rho=0.5 0.96860
+  (7,10): max 0.96574 at rho=0.5; at rho=0.5 0.96574
+  (7,20): max 0.96260 at rho=0.5; at rho=0.5 0.96260
+  (7,50): max 0.96088 at rho=0.4; at rho=0.5 0.96084
+  (10,10): max 0.96275 at rho=0.5; at rho=0.5 0.96275
+  (10,20): max 0.95948 at rho=0.5; at rho=0.5 0.95948
+  (10,50): max 0.95767 at rho=0.5; at rho=0.5 0.95767
+  (20,20): max 0.95610 at rho=0.5; at rho=0.5 0.95610
+  (20,50): max 0.95424 at rho=0.5; at rho=0.5 0.95424
+  (50,50): max 0.95236 at rho=0.5; at rho=0.5 0.95236

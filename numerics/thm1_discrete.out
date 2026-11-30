@@ -1,0 +1,4 @@
+X=normal     one-sided  min margin -1.110e-16  (k=2, atoms=3, eps=0.01)
+X=normal     two-sided  min margin -3.331e-16  (k=2, atoms=2, eps=0.2)
+X=rademacher one-sided  min margin -4.835e-02  (k=3, atoms=3, eps=0.3)
+X=rademacher two-sided  min margin -2.454e-01  (k=2, atoms=2, eps=0.5)
