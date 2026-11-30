@@ -112,7 +112,7 @@ lemma threshold_max_eq (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) :
 For independent groups with sample means `x̄_i ~ N(μ_i, σ_i²/n_i)` and sample standard deviations
 `s_i ≥ 0`, `(n_i-1) s_i²/σ_i² ~ χ²_{n_i-1}`, `x̄_i ⊥ s_i`, `n_i ≥ 2`, `σ_i > 0`, and any
 coefficients `a_i`, the fiducial interval `∑ a_i x̄_i ± d*(S)`, `S_i = |a_i| s_i / √n_i`, covers
-`θ = ∑ a_i μ_i` with probability at least `1 - ε`, for every `ε > 0`. -/
+`θ = ∑ a_i μ_i` with (outer) probability at least `1 - ε`, for every `ε > 0`. -/
 theorem behrensFisher_conservative {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P]
     (n : ι → ℕ) (hn : ∀ i, 2 ≤ n i)
@@ -129,10 +129,9 @@ theorem behrensFisher_conservative {Ω : Type*} [MeasurableSpace Ω] {P : Measur
       fiducialHalfWidth (fun i => n i - 1) ε (fun i => |a i| * s i ω / Real.sqrt (n i))} :=
   bf_threshold posHom_abs n hn μ σ hσ a xbar s hxm hsm hindep hwithin hxbar hs hs0 ε hε
 
-/-- **One-sided version, sufficient-statistic form.**  `θ ≥ ∑ a_i x̄_i - d₊(S)` with probability
-at least `1 - ε`.  For `ε < 1/2` this is the one-sided fiducial bound; for `ε ≥ 1/2`, `d₊` is
-truncated at `0` and is no longer the fiducial bound (which is anti-conservative there), but the
-inequality still holds. -/
+/-- **One-sided version, sufficient-statistic form.**  `θ ≥ ∑ a_i x̄_i - d₊(S)` with (outer)
+probability at least `1 - ε`.  For `0 < ε ≤ 1/2` this is the one-sided fiducial bound; for `ε > 1/2`,
+`d₊` is truncated at `0` and is no longer the fiducial bound, but the inequality still holds. -/
 theorem behrensFisher_conservative_oneSided {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P]
     (n : ι → ℕ) (hn : ∀ i, 2 ≤ n i)
@@ -187,7 +186,7 @@ be independent samples, `Y_{ij}` i.i.d. `N(μ_i, σ_i²)` with `σ_i > 0` and `n
 means `x̄_i` and sample standard deviations `s_i` (divisor `n_i - 1`).  For any linear combination
 `θ = ∑ a_i μ_i`, the fiducial interval `∑ a_i x̄_i ± d*(S)`, `S_i = |a_i| s_i / √n_i`, where `d*` is
 the `(1-ε)`-quantile of `|∑ S_i T_i|` for independent `T_i ~ t_{n_i-1}`, covers `θ` with
-probability at least `1 - ε`, for every `ε > 0` and every value of the unknown variances. -/
+(outer) probability at least `1 - ε`, for every `ε > 0` and every value of the unknown variances. -/
 theorem behrensFisher_conservative_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ i ≠ 0) (a : ι → ℝ)
     (hYm : ∀ i, Measurable (Y i)) (hindep : iIndepFun Y P)
     (hY : ∀ i, HasLaw (Y i) (Measure.pi fun _ => gaussianReal (μ i) (σ i ^ 2)) P)
@@ -200,8 +199,9 @@ theorem behrensFisher_conservative_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i,
   exact behrensFisher_conservative n hn μ σ hσ a _ _ h1 h2 h3 h4 h5 h6
     (fun _ _ => Real.sqrt_nonneg _) ε hε
 
-/-- **One-sided version from the raw samples.**  `θ ≥ ∑ a_i x̄_i - d₊(S)` with probability at
-least `1 - ε`, where `d₊` is the `(1-ε)`-quantile of `∑ S_i T_i` truncated at `0`. -/
+/-- **One-sided version from the raw samples.**  `θ ≥ ∑ a_i x̄_i - d₊(S)` with (outer) probability at
+least `1 - ε`, where `d₊` is the `(1-ε)`-quantile of `∑ S_i T_i` truncated at `0` (the one-sided
+fiducial bound when `0 < ε ≤ 1/2`). -/
 theorem behrensFisher_conservative_oneSided_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ i ≠ 0)
     (a : ι → ℝ) (hYm : ∀ i, Measurable (Y i)) (hindep : iIndepFun Y P)
     (hY : ∀ i, HasLaw (Y i) (Measure.pi fun _ => gaussianReal (μ i) (σ i ^ 2)) P)

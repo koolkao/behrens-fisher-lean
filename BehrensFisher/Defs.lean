@@ -63,7 +63,7 @@ noncomputable def fiducialHalfWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ
   sInf {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal (1 - ε) ≤ studentTVec ν {T | |∑ i, s i * T i| ≤ t}}
 
 /-- The one-sided fiducial width: the `(1-ε)`-quantile of `∑ s_i T_i`, truncated at `0`.
-For `ε < 1/2` the quantile is nonnegative, so the truncation has no effect and `∑ a_i x̄_i - d₊(S)` is the
+For `0 < ε ≤ 1/2` the quantile is nonnegative, so the truncation has no effect and `∑ a_i x̄_i - d₊(S)` is the
 one-sided fiducial lower bound for `θ`. -/
 noncomputable def fiducialUpperWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) : ℝ :=
   sInf {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal (1 - ε) ≤ studentTVec ν {T | ∑ i, s i * T i ≤ t}}

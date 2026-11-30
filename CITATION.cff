@@ -6,7 +6,7 @@ authors:
     given-names: Ming-Chih
     orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-11-30
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/behrens-fisher-lean"

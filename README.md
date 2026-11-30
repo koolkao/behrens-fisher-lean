@@ -112,14 +112,19 @@ that is, `c̃ ∑ X_i` is more peaked (Birnbaum 1948) than `∑ c_i X_i`. The co
   formalized), so we regard this as a gap in what is formalized rather than in the mathematics; but formally the theorem does
   not give P(non-coverage) ≤ ε. Taraldsen's Theorem 1 itself is formalized for arbitrary, possibly non-measurable
   thresholds `d`, for which outer measure is the natural statement.
+- **Lemma 1 is formalized only as quantile properties.** `fiducialHalfWidth_spec` (and the general
+  `threshold_*` lemmas) prove that d\* is nonnegative, attained, minimal and positively homogeneous. The
+  measurability part of Taraldsen's Lemma 1 (d\* measurable in s) is not formalized; the proof of Theorem 1 is
+  arranged so that it is not needed, at the price of the outer-measure statement above.
 - **The samples must be measurable.** `hYm : ∀ i, Measurable (Y i)` is assumed in addition to `HasLaw`, which
-  alone gives only a.e.-measurability. The sufficient-statistic forms likewise assume `x̄_i` and `s_i` measurable
-  and `s_i ≥ 0` everywhere.
-- **The one-sided result is the fiducial bound only for ε ≤ 1/2** (the paper's setting is ε < 1/2).
-  `fiducialUpperWidth` is the (1 − ε)-quantile of ∑ S_i T_i truncated at 0. For ε ≤ 1/2 that quantile is
-  nonnegative (by symmetry of the t laws), the truncation does nothing, and the theorem is about the one-sided
-  fiducial bound. For ε > 1/2 the theorem still holds, but for the truncated bound, which is not the fiducial bound.
-  (That the untruncated bound is anti-conservative for ε > 1/2 follows by symmetry; it is not formalized.)
+  alone gives only a.e.-measurability. The sufficient-statistic forms (`behrensFisher_conservative`,
+  `…_oneSided`, `bf_threshold`) likewise assume the statistics `x̄_i` and `s_i` measurable and `s_i ≥ 0`
+  everywhere.
+- **The one-sided result is the fiducial bound for 0 < ε ≤ 1/2.** `fiducialUpperWidth` is the (1 − ε)-quantile
+  of ∑ S_i T_i truncated at 0. For 0 < ε ≤ 1/2 that quantile is nonnegative (by symmetry of the t laws; it is 0
+  at ε = 1/2), the truncation does nothing, and the theorem is about the one-sided fiducial bound, boundary case
+  included. For ε > 1/2 the theorem still holds, but for the truncated bound, which is not the fiducial bound;
+  nothing is claimed about the untruncated bound there.
 - **Scope of Theorem 1.** Location errors are real (`E = ℝ`), where Taraldsen allows a Banach space. In the other
   direction the Lean version is slightly more general than stated in the paper: `S > 0` only almost surely, `d`
   need not be measurable, and ε is unrestricted.
@@ -127,6 +132,14 @@ that is, `c̃ ∑ X_i` is more peaked (Birnbaum 1948) than `∑ c_i X_i`. The co
   `S_i = 0` drops them from d\* (`sInf_studentTVec_restrict`).
 - `ε > 0` is needed: at ε = 0 the quantile set is empty whenever `s ≠ 0`, and `sInf ∅ = 0` in Lean, so the
   statement would be false. For ε < 0 the claim is false since `ofReal (1 − ε) > 1`.
+
+### Palomar entry
+
+The same formalization is registered, with a separate `Challenge.lean` restating the claims and checked by
+`lake comparator`, as the Palomar entry **`palomar/taraldsen-behrens-fisher`** in
+[koolkao/left-to-solve-palomar](https://github.com/koolkao/left-to-solve-palomar/tree/main/palomar/taraldsen-behrens-fisher)
+(commit `979de27`). Its reviewers' points (the ε = 1/2 boundary, the outer-measure and measurability caveats, the
+scope of Lemma 1) are reflected above.
 
 ## 5. Numerical confirmation (k = 2), `numerics/`
 
