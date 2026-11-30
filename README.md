@@ -13,7 +13,8 @@ Taraldsen's Lemma 1 (Tonelli and sections). Versions 1.0.0 and 1.0.1 stated cove
 measure. That was a limitation of those versions of the formalization only, never of Taraldsen's proof: his
 Lemma 1 proves the measurability, and his coverage statement is the direct one.
 
-Zenodo: concept DOI [10.5281/zenodo.24681562](https://doi.org/10.5281/zenodo.24681562) (all versions).
+Zenodo: version 1.1.0 DOI [10.5281/zenodo.24693173](https://doi.org/10.5281/zenodo.24693173); concept DOI
+[10.5281/zenodo.24681562](https://doi.org/10.5281/zenodo.24681562) (all versions).
 
 ## 1. The result
 
@@ -168,11 +169,11 @@ that is, `c̃ ∑ X_i` is more peaked (Birnbaum 1948) than `∑ c_i X_i`. The co
 
 ### Palomar entry
 
-The formalization is also prepared, with a separate `Challenge.lean` restating the claims and checked by
-`lake comparator`, as the Palomar entry **`palomar/taraldsen-behrens-fisher`** in
-[koolkao/left-to-solve-palomar](https://github.com/koolkao/left-to-solve-palomar/tree/main/palomar/taraldsen-behrens-fisher).
-At the time of this release that entry (commit `7563fb4`) still carries the version 1.0.1 statements; it is being
-updated to the statements of this version.
+The same formalization (this version, ported to the module system) is prepared, with a separate `Challenge.lean`
+restating twelve of the theorems and checked by `lake comparator`, as the Palomar entry
+**`palomar/taraldsen-behrens-fisher`** in
+[koolkao/left-to-solve-palomar](https://github.com/koolkao/left-to-solve-palomar/tree/main/palomar/taraldsen-behrens-fisher)
+(commit `e8fd8a0`). Its statements are the measurable-and-probability forms above.
 
 ## 5. Numerical confirmation (k = 2), `numerics/`
 

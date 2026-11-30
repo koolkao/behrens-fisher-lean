@@ -9,8 +9,14 @@ import BehrensFisher.Model
 
 Taraldsen's argument: the indicator `(s, t, T) ↦ 1{N(∑ s_i T_i) ≤ t}` is measurable, so
 `(s, t) ↦ F_s(t) = pr(N(∑ s_i T_i) ≤ t)` is measurable by Tonelli, and `A = {(s, t) : F_s(t) ≥ a}`
-is a measurable set.  Since the infimum in (5) is attained,
-`{s : d*(s) ≤ t} = {s : F_s(t) ≥ a}` is the `t`-section of `A`, hence measurable.
+is a measurable set.  Since the infimum in (5) is attained (for a probability law and a level
+`a < 1`), `{s : d*(s) ≤ t} = {s : F_s(t) ≥ a}` for `t ≥ 0` (and is empty for `t < 0`): the
+`t`-section of `A`, hence measurable.
+
+`measurable_threshold` is stated for every level `a` and every finite law.  Outside the paper's range
+(for instance `a > 1`, or `a = 1` when no finite `t` has `F_s(t) = 1`) the admissible set can be
+empty and `d*(s) = sInf ∅ = 0` in Lean; `threshold_le_iff` covers that branch with a countable
+intersection, so the theorem holds there too.  No coverage theorem uses that convention.
 
 * `measurable_cdf_scaledSum` — joint measurability of `(s, t) ↦ F_s(t)`.
 * `threshold_le_iff_of_lt_one` — `d*(s) ≤ t ↔ 0 ≤ t ∧ F_s(t) ≥ a`.
