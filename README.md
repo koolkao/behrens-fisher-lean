@@ -5,6 +5,8 @@ solution*, arXiv:[2611.06987](https://arxiv.org/abs/2611.06987) v2 (November 202
 contain a new proof. It contains a machine-checked Lean 4 / Mathlib formalization of Taraldsen's argument, plus
 independent numerical checks.
 
+Zenodo: concept DOI [10.5281/zenodo.24681562](https://doi.org/10.5281/zenodo.24681562) (all versions).
+
 ## 1. The result
 
 Take k independent normal samples, group i of size n_i ≥ 2 from N(μ_i, σ_i²), with sample mean x̄_i and sample
