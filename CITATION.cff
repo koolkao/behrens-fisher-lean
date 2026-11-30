@@ -6,7 +6,7 @@ authors:
     given-names: Ming-Chih
     orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
-version: 1.0.1
+version: 1.1.0
 date-released: 2026-11-30
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/behrens-fisher-lean"
@@ -21,6 +21,12 @@ references:
         value: "arXiv:2611.06987"
     doi: 10.48550/arXiv.2611.06987
     url: "https://arxiv.org/abs/2611.06987"
+  - type: unpublished
+    title: "The Behrens–Fisher problem is solved"
+    authors: [{family-names: Taraldsen, given-names: Gunnar}]
+    year: 2026
+    notes: "Preprint; companion note to arXiv:2611.06987"
+    doi: 10.13140/RG.2.2.29622.25927
   - type: article
     title: "Properties of Student's t and of the Behrens–Fisher solution to the two means problem"
     authors: [{family-names: Robinson, given-names: G. K.}]

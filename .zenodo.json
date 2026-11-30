@@ -1,14 +1,14 @@
 {
   "title": "Behrens–Fisher fiducial intervals are conservative: a Lean 4 formalization of Taraldsen's proof",
   "upload_type": "software",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Kao, Ming-Chih",
       "orcid": "0000-0001-7274-9430"
     }
   ],
-  "description": "The theorem and its proof are due to G. Taraldsen (Validity of the Behrens–Fisher solution, arXiv:2611.06987 v2, 2026), who proved the conjecture recorded by Lehmann and Romano (Testing Statistical Hypotheses, §10.6), from Robinson's (1976) numerical evidence, that the Behrens–Fisher fiducial interval has coverage at least its nominal level. This record is a machine-checked Lean 4 / Mathlib formalization (Lean v4.36.0; axioms propext, Classical.choice and Quot.sound only) of Taraldsen's Theorem 1 (the plug-in inequality), Proposition 1 and the Behrens–Fisher corollary, stated from raw independent normal samples, for any coefficients, any finite number of groups and every level, two-sided and one-sided; plus a self-contained Lean proof of Student's theorem (independence of the sample mean and variance, and the chi-squared law, via a Helmert-type orthonormal basis); plus independent numerical checks for two groups (exact quadrature on a 5,472-point grid and a random stress test of Theorem 1). Caveats, stated in the README: coverage is proved as a lower bound on the outer measure of the coverage event (measurability of the event is not formalized); the samples are assumed measurable; the one-sided result is the fiducial bound for 0 < ε ≤ 1/2; Lemma 1 is formalized as quantile properties only (measurability of the fiducial half-width is not proved); the sufficient-statistic forms assume measurable statistics and s ≥ 0. The same formalization is the Palomar entry palomar/taraldsen-behrens-fisher (github.com/koolkao/left-to-solve-palomar). The contribution is the formalization and checks, not a new proof. The code and text were written by Claude Code agents directed by the author, who is responsible for the work.",
+  "description": "The theorem and its proof are due to G. Taraldsen (Validity of the Behrens–Fisher solution, arXiv:2611.06987 v2, 2026; companion note The Behrens–Fisher problem is solved, doi:10.13140/RG.2.2.29622.25927), who proved the conjecture recorded by Lehmann and Romano (Testing Statistical Hypotheses, §10.6), from Robinson's (1976) numerical evidence, that the Behrens–Fisher fiducial interval has coverage at least its nominal level. This record is a machine-checked Lean 4 / Mathlib formalization (Lean v4.36.0; axioms propext, Classical.choice and Quot.sound only) of Taraldsen's Theorem 1 (the plug-in inequality), Proposition 1, Lemma 1 (quantile properties and measurability of the fiducial half-width d*) and the Behrens–Fisher corollary, stated from raw independent normal samples, for any coefficients, any finite number of groups and every level, two-sided and one-sided; plus a self-contained Lean proof of Student's theorem (independence of the sample mean and variance, and the chi-squared law, via a Helmert-type orthonormal basis); plus independent numerical checks for two groups (exact quadrature on a 5,472-point grid and a random stress test of Theorem 1); plus a technical report (PDF). New in version 1.1: coverage is stated directly, as in Taraldsen's paper: each coverage theorem proves that the coverage event is measurable and that its probability is at least 1 − ε. The measurability of d* is formalized following Taraldsen's Lemma 1 (Tonelli and sections). Versions 1.0.0 and 1.0.1 stated coverage as a lower bound on an outer measure; that was a limitation of those versions of the formalization only, never of Taraldsen's proof. Remaining points, stated in the README: the samples are assumed measurable; the one-sided result is the fiducial bound for 0 < ε ≤ 1/2; location errors are real; the sufficient-statistic forms assume measurable statistics and s ≥ 0. The formalization is also prepared as the Palomar entry palomar/taraldsen-behrens-fisher (github.com/koolkao/left-to-solve-palomar). The contribution is the formalization and checks, not a new proof. The code and text were written by Claude Code agents directed by the author, who is responsible for the work.",
   "license": "Apache-2.0",
   "keywords": [
     "Behrens–Fisher problem",
@@ -25,6 +25,11 @@
       "identifier": "arXiv:2611.06987",
       "relation": "isSupplementTo",
       "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.13140/RG.2.2.29622.25927",
+      "relation": "references",
+      "scheme": "doi"
     },
     {
       "identifier": "10.1214/aos/1176343594",
