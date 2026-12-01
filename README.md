@@ -192,10 +192,24 @@ With the proof in hand, these are sanity checks, not evidence for the theorem.
   - Bound (8) is ≥ 1 − ε and ≤ the coverage at every point, as the proof's chain of inequalities requires.
   - Two-sided 95% coverage at equal variances: 0.99608 for (2, 2), 0.98942 for (3, 3), 0.97613 for (5, 5),
     0.96275 for (10, 10), 0.95236 for (50, 50).
-- **`bf_check_quad.py`** is an independent re-implementation with adaptive QUADPACK (`scipy.integrate.quad`) at
-  every level and no shared quadrature code. **Its runs at three grid points are still in progress** at the time of
-  this release, so it is not yet counted as confirmation; the `bf.py` values to compare against are 0.996081052345 at (n₁, n₂, ρ, ε) = (2, 2, 0.5, 0.05),
-  0.978197339136 at (3, 10, 0.2, 0.05) and 0.998382027676 at (2, 50, 0.01, 0.01). Usage:
+- **`bf_check_quad.py`** is an independent re-implementation: adaptive QUADPACK (`scipy.integrate.quad`) for both
+  integrals and Brent's method for the quantile. It shares no quadrature code with `bf.py`, but uses the same
+  one-dimensional formula for the coverage and the same SciPy special functions. At three grid points (two-sided)
+  the printed values (12 decimals; output in `bf_check_quad.out`) differ from `bf.py` by less than 1e-12. This is
+  observed agreement, not a certified error bound: QUADPACK's own error estimate, which covers only the outer
+  integral, is larger than that at the first point (last column). Three points are checked, not the whole grid.
+
+  | (n₁, n₂, ρ, ε) | `bf.py` (`grid.txt`) | `bf_check_quad.py` | QUADPACK estimate (outer integral only) |
+  |---|---|---|---|
+  | (2, 2, 0.5, 0.05) | 0.996081052345 | 0.996081052345 | 3.6e-11 |
+  | (3, 10, 0.2, 0.05) | 0.978197339136 | 0.978197339136 | 4.3e-14 |
+  | (2, 50, 0.01, 0.01) | 0.998382027676 | 0.998382027676 | 1.5e-14 |
+
+  **Correction (30 November 2026, after v1.1.0).** The version of this script in v1.0.0–v1.1.0 never finished
+  at these points: at extreme ratios of the two standard errors (including the first outer node at all three points),
+  QUADPACK missed the peak of the inner integrand, and the loop that brackets the quantile never ended. The docstring describes the fix. The v1.1.0 technical
+  report and the Zenodo archives of v1.0.0–v1.1.0 predate it, so they say that the check is still running or include
+  the old script. `bf.py`, its results and the Lean code are unchanged. Usage (about 5–15 s per point):
   `python3 bf_check_quad.py n1 n2 rho eps`.
 - **`thm1_discrete.py`** stress-tests Theorem 1 beyond the Behrens–Fisher setting: independent normal X with random
   variances, and S a positive random vector independent of X with 2–5 random atoms (dependent, discrete
